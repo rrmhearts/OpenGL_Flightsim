@@ -23,10 +23,17 @@ Finally we set 'Linker' -> 'Input' -> 'Additional Dependencies' to include SDL2.
 
 Install dependencies SDL2, GLEW and OpenGL and build using cmake.
 
-```
+```sh
 $ apt install libsdl2-dev libsdl2-image-dev libglew-dev libgle3-dev libglm-dev cmake
+$ cd OpenGL_Flightsim
 $ mkdir build 
 $ cd build
 $ cmake ..
 $ cmake --build .
 ```
+
+## Dependencies
+
+* [ocornut/imgui](https://github.com/ocornut/imgui)
+* [stb_image.h](https://github.com/nothings/stb/tree/master)
+* [tiny_obj_loader.h](https://github.com/tinyobjloader/tinyobjloader)
