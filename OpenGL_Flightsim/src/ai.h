@@ -1,5 +1,7 @@
 #pragma once
 
+// Also turned on in CMakeLists.txt, for gtx functionality
+#define GLM_ENABLE_EXPERIMENTAL
 #include <glm/glm.hpp>
 #include <glm/gtx/vector_angle.hpp>
 

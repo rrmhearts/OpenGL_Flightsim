@@ -39,9 +39,18 @@ add_executable(flightsim
     lib/imgui/imstb_truetype.h
 )
 
-target_include_directories(flightsim PUBLIC
-    ${SDL2_INCLUDE_DIRS}
+target_compile_definitions(flightsim PRIVATE GLM_ENABLE_EXPERIMENTAL)
+
+# target_include_directories(flightsim PUBLIC
+#     ${SDL2_INCLUDE_DIRS}
+# )
+target_link_libraries(flightsim PRIVATE
+    $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+    $<IF:$<TARGET_EXISTS:SDL2::SDL2main>,SDL2::SDL2main,>
 )
+
+target_include_directories(flightsim PRIVATE ${SDL2_INCLUDE_DIRS})
+
 
 target_link_libraries(flightsim
     SDL2
@@ -49,6 +58,23 @@ target_link_libraries(flightsim
     GL
     GLU
 )
+
+# find_package(GLEW REQUIRED)
+# target_link_libraries(main PRIVATE GLEW::GLEW)
+
+# find_package(glm CONFIG REQUIRED)
+# target_link_libraries(main PRIVATE glm::glm)
+
+# # Or use the header-only version
+# # find_package(glm CONFIG REQUIRED)
+# # target_link_libraries(main PRIVATE glm::glm-header-only)
+
+# find_package(SDL2 CONFIG REQUIRED)
+# target_link_libraries(main
+#     PRIVATE
+#     $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+#     $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+# )
 
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/assets DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/shaders DESTINATION ${CMAKE_CURRENT_BINARY_DIR})

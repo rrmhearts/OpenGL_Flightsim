@@ -5,6 +5,7 @@
 #include <array>
 #include <fstream>
 #include <functional>
+#define GLM_ENABLE_EXPERIMENTAL
 #include <glm/glm.hpp>
 #include <glm/gtx/io.hpp>
 #include <iostream>
