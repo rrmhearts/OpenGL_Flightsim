@@ -1,3 +1,8 @@
+# Downloaded libraries
+libs/
+vcpkg_installed/
+
+# Defaults
 .vs/
 x64/
 x86/
